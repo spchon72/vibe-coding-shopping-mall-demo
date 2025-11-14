@@ -1,0 +1,396 @@
+.orders-page {
+  min-height: 100vh;
+  background-color: #f5f5f7;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #111;
+}
+
+.orders-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.orders-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.orders-header h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.orders-header p {
+  color: #666;
+}
+
+/* 상태별 탭 */
+.orders-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.5rem;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.orders-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.orders-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.orders-tab:hover {
+  background-color: #f3f4f6;
+}
+
+.orders-tab-active {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.orders-tab-active:hover {
+  background-color: #374151;
+}
+
+.orders-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.375rem;
+  background-color: #e5e7eb;
+  color: #6b7280;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.orders-tab-active .orders-tab-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.orders-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.orders-back:hover,
+.orders-back:focus {
+  text-decoration: underline;
+}
+
+.orders-status {
+  background-color: #fff;
+  border-radius: 24px;
+  padding: 48px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(17, 23, 41, 0.08);
+}
+
+.orders-status-error {
+  color: #b91c1c;
+}
+
+.orders-empty {
+  background-color: #fff;
+  border-radius: 24px;
+  padding: 64px 48px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(17, 23, 41, 0.08);
+}
+
+.orders-empty-icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+}
+
+.orders-empty h1,
+.orders-empty h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.orders-empty p {
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.orders-empty-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.orders-item {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(17, 23, 41, 0.08);
+  transition: box-shadow 0.2s;
+}
+
+.orders-item:hover {
+  box-shadow: 0 8px 24px rgba(17, 23, 41, 0.12);
+}
+
+.orders-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.orders-item-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.orders-item-link {
+  color: #111;
+  text-decoration: none;
+}
+
+.orders-item-link:hover {
+  text-decoration: underline;
+}
+
+.orders-item-date {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.orders-item-status {
+  display: flex;
+  align-items: center;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.order-status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.order-status-paid {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.order-status-processing {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.order-status-shipped {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.order-status-completed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.order-status-cancelled {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.orders-item-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.orders-item-products h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.orders-item-products ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.orders-item-products li {
+  padding: 8px 0;
+  color: #333;
+  font-size: 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.orders-item-products li:last-child {
+  border-bottom: none;
+}
+
+.orders-item-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orders-item-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+}
+
+.orders-item-total span {
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+.orders-item-total strong {
+  font-size: 18px;
+  color: #111;
+  font-weight: 700;
+}
+
+.orders-item-shipping {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #666;
+}
+
+.orders-item-shipping span:first-child {
+  font-weight: 600;
+  color: #333;
+}
+
+.orders-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.orders-button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  border: 2px solid #111827;
+  background-color: white;
+  color: #111827;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.orders-button:hover {
+  background-color: #f3f4f6;
+}
+
+.orders-button-primary {
+  background-color: #111827;
+  color: white;
+}
+
+.orders-button-primary:hover {
+  background-color: #374151;
+}
+
+.orders-button-outline {
+  background-color: transparent;
+  border: 2px solid #111827;
+  color: #111827;
+}
+
+.orders-button-outline:hover {
+  background-color: #111827;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .orders-tabs {
+    gap: 0.375rem;
+    padding: 0.375rem;
+  }
+
+  .orders-tab {
+    padding: 0.625rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .orders-tab-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.6875rem;
+  }
+
+  .orders-item-content {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-item-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .orders-empty-actions {
+    flex-direction: column;
+  }
+
+  .orders-button {
+    width: 100%;
+  }
+}
+
