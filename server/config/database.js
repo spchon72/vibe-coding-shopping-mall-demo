@@ -9,8 +9,8 @@ const connectDB = async () => {
       'mongodb://localhost:27017/shopping-mall';
 
     const conn = await mongoose.connect(mongoUri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
+      // useNewUrlParser와 useUnifiedTopology는 MongoDB Driver 4.0.0 이후 불필요
+      // 경고를 피하기 위해 제거
     });
 
     const connectionType = process.env.MONGODB_ATLAS_URL

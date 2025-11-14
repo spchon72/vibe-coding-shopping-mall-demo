@@ -18,14 +18,39 @@ const corsOptions = {
     const allowedOrigins = [
       process.env.CLIENT_URL,
       process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+      // Vercel URL 패턴 허용 (여러 도메인 지원)
+      /\.vercel\.app$/,
+      /\.vercel\.app:\d+$/, // 포트 포함
     ].filter(Boolean);
     
     // origin이 없거나 허용된 목록에 있으면 허용
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
+    if (!origin) {
+      // origin이 없는 요청 (예: Postman, curl 등) 허용
+      return callback(null, true);
     }
+    
+    // 문자열로 직접 매칭
+    if (allowedOrigins.some(allowed => {
+      if (typeof allowed === 'string') {
+        return origin === allowed || origin.startsWith(allowed);
+      }
+      // 정규식 매칭
+      if (allowed instanceof RegExp) {
+        return allowed.test(origin);
+      }
+      return false;
+    })) {
+      return callback(null, true);
+    }
+    
+    // 디버깅을 위한 로그 (프로덕션에서도 유지)
+    console.log('CORS blocked:', {
+      origin,
+      allowedOrigins: allowedOrigins.filter(a => typeof a === 'string'),
+      clientUrl: process.env.CLIENT_URL,
+    });
+    
+    callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
 };

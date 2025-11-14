@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       match: [/^\S+@\S+\.\S+$/, '유효한 이메일 형식이 아닙니다.'],
+      // index: true는 제거 (아래에서 schema.index로 명시적으로 정의)
     },
     name: {
       type: String,
